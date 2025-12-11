@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html  lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Módulo de Asistencia - Mega Feria de la Católica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(95, 150, 26, 0.2);
+            border-color: var(--christi-600);
+        }
+        .btn-primary:hover {
+            background-color: var(--christi-700);
+        }
+         select:disabled {
+            background-color: #f3f4f6 !important;
+            color: #9ca3af !important;
+            cursor: not-allowed;
+         }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<div th:replace="Orden/Head :: common-header"></div>
+
+<div class="flex-grow p-6 md:p-8">
+    <section class="bg-white shadow-md rounded-lg p-4">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+            <h2 class="text-xl font-semibold mb-2 md:mb-0" style="color: var(--christi-700);">Listado de Socios</h2>
+        </div>
+
+        <form th:action="@{/asistencias/guardar}" method="post">
+            <input type="hidden" name="idAsistencia" th:value="${idAsistencia}" />
+            <div class="overflow-x-auto">
+                <table class="table-christi">
+                    <thead>
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nombre</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Apellido Paterno</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Marcar Asistencia</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Puntualidad</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Motivo</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="socio : ${socios}">
+                        <input type="hidden" name="idsSocios[]" th:value="${socio.idsocio}" />
+                        <td class="px-6 py-4 whitespace-nowrap" th:text="${socio.nombresocio}">Nombre</td>
+                        <td class="px-6 py-4 whitespace-nowrap" th:text="${socio.apellidopaternosocio}">Apellido Paterno</td>
+
+                        <td class="px-4 py-2">
+                            <select name="estados[]" class="estado border rounded px-2 py-1 focus:ring-2" style="--tw-ring-color: var(--christi-600);">
+                                <option value="" selected hidden></option>
+                                <option value="Presente">Presente</option>
+                                <option value="Ausente">Ausente</option>
+                                <option value="Justificado">Justificado</option>
+                            </select>
+                        </td>
+
+                        <td class="px-4 py-2">
+                            <select name="puntualidades[]" class="puntualidad border rounded px-2 py-1 focus:ring-2" style="--tw-ring-color: var(--christi-600);">
+                                <option value="" selected hidden></option>
+                                <option value="Temprano">Temprano</option>
+                                <option value="Tardanza">Tardanza</option>
+                            </select>
+                        </td>
+                        <td class="px-4 py-2">
+                            <select name="motivos[]" class="motivo border rounded px-2 py-1 focus:ring-2" style="--tw-ring-color: var(--christi-600);">
+                                <option value="" selected hidden></option>
+                                <option value="Viaje">Viaje</option>
+                                <option value="Enfermedad">Enfermedad</option>
+                                <option value="Trabajo">Trabajo</option>
+                                <option value="Familiar">Motivo Familiar</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex justify-end mt-6">
+                <button type="submit" class="btn-christi-primary px-6 py-3">
+                    Guardar Asistencias
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<div th:replace="Orden/Footer :: common-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    let mensajeError = /*[[${error}]]*/ null;
+    let mensajeExito = /*[[${Exito}]]*/ null;
+
+    if (mensajeError !== null && mensajeError !== undefined) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: mensajeError,
+            confirmButtonColor: '#dc2626',
+            background: '#fef9ff'
+        });
+    }
+
+    if (mensajeExito !== null && mensajeExito !== undefined) {
+        Swal.fire({
+            icon: 'success',
+            title: '¡Éxito!',
+            text: mensajeExito,
+            confirmButtonColor: '#5f961a',
+            background: '#fef9ff'
+        });
+    }
+    /*]]>*/
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const filas = document.querySelectorAll("tbody tr");
+        const form = document.querySelector("form");
+
+        // Lógica de habilitación/deshabilitación de campos
+        filas.forEach(fila => {
+            const selectEstado = fila.querySelector(".estado");
+            const selectPuntualidad = fila.querySelector(".puntualidad");
+            const selectMotivo = fila.querySelector(".motivo");
+
+            // Inicialización
+            selectPuntualidad.disabled = true;
+            selectMotivo.disabled = true;
+
+            // Cambio de estado
+            selectEstado.addEventListener("change", function () {
+                const valor = this.value;
+
+                if (valor === "Presente") {
+                    selectPuntualidad.disabled = false;
+                    selectMotivo.disabled = true;
+                    selectMotivo.value = "";
+                } else if (valor === "Ausente") {
+                    selectPuntualidad.disabled = true;
+                    selectPuntualidad.value = "";
+                    selectMotivo.disabled = true;
+                    selectMotivo.value = "";
+                } else if (valor === "Justificado") {
+                    selectPuntualidad.disabled = true;
+                    selectPuntualidad.value = "";
+                    selectMotivo.disabled = false;
+                } else {
+                    selectPuntualidad.disabled = true;
+                    selectMotivo.disabled = true;
+                    selectPuntualidad.value = "";
+                    selectMotivo.value = "";
+                }
+            });
+        });
+
+        // Validación antes de enviar
+        form.addEventListener("submit", function (e) {
+            let valido = true;
+
+            filas.forEach(fila => {
+                const selectEstado = fila.querySelector(".estado");
+                const selectMotivo = fila.querySelector(".motivo");
+
+                // Si el estado está vacío
+                if (!selectEstado.value) {
+                    valido = false;
+                    selectEstado.classList.add("border-red-500");
+                } else {
+                    selectEstado.classList.remove("border-red-500");
+                }
+
+                // Si el estado es Justificado y no se eligió motivo
+                if (selectEstado.value === "Justificado" && !selectMotivo.value) {
+                    valido = false;
+                    selectMotivo.classList.add("border-red-500");
+                } else {
+                    selectMotivo.classList.remove("border-red-500");
+                }
+            });
+
+            if (!valido) {
+                e.preventDefault();
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Faltan campos obligatorios',
+                    text: 'Debes registrar la asistencia (Presente, Ausente o Justificado) para todos los socios antes de guardar.',
+                    confirmButtonColor: '#dc2626',
+                    background: '#fef9ff'
+                });
+            }
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuButton = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

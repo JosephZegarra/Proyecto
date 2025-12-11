@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mega Feria de la Católica - Portal de Socios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /*  Ajustes del carrusel */
+    .carousel {
+      display: flex;
+      width: 100%;
+      transition: transform 0.8s ease-in-out;
+    }
+    .carousel img {
+      width: 100%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans tracking-wide">
+
+
+<header class="bg-[#C5E8A9] backdrop-blur-md text-black shadow-lg sticky top-0 z-50"">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-3">
+      <img src="Imagen/Logo.png" alt="Logo" class="w-14 h-14 rounded-full border-2 border-green-700" />
+      <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 tracking-tight">
+        Mega Feria de la Católica
+      </h1>
+    </div>
+
+
+    <nav class="hidden md:flex space-x-8 text-lg font-semibold text-green-900">
+
+      <a href="paginas/infoUsuario" class="hover:text-green-700 transition">Mi Perfil</a>
+      <a href="paginas/Login" class="hover:text-green-700 transition">Iniciar Sesión</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden text-3xl text-green-900 focus:outline-none hover:text-green-700 transition">
+      ☰
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden flex-col space-y-3 bg-[#111827] border-t border-red-600 text-center py-4 md:hidden">
+    <a href="#perfil" class="block py-2 hover:text-red-400 transition">Mi Perfil</a>
+    <a href="paginas/Login" class="block py-2 hover:text-red-400 transition">Iniciar Sesión</a>
+  </div>
+
+
+</header>
+<section class="relative w-full h-[350px] md:h-[500px] overflow-hidden">
+  <img src="Imagen/Portada.jpg"
+       alt="Mega Feria de la Católica"
+       class="w-full h-full object-cover brightness-100">
+
+  <!-- Texto encima de la imagen (opcional) -->
+  <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+    <h2 class="text-3xl md:text-5xl font-extrabold text-white drop-shadow-lg">
+      Mega Centro Comercial & Agroexportación
+    </h2>
+    <p class="mt-4 text-lg md:text-xl text-gray-200 max-w-2xl">
+      Un espacio moderno para comerciantes, productores y la comunidad.
+    </p>
+  </div>
+</section>
+
+
+<section class="hero bg-gradient-to-b from-black via-gray-900 to-black py-20 px-6">
+  <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
+    <div class="md:w-1/2 text-center md:text-left space-y-6">
+      <h2 class="text-5xl font-extrabold leading-tight text-red-600 drop-shadow-[0_0_15px_rgba(239,68,68,0.4)]">
+        Simplifica la gestión de tu Asociación
+      </h2>
+      <p class="text-lg text-gray-300 leading-relaxed">
+        Con nuestro portal, el cálculo de deudas, la actualización de socios y los reportes se realizan automáticamente.
+        Ahorra tiempo y concéntrate en lo que realmente importa: el crecimiento de tu comunidad.
+      </p>
+      <a href="paginas/Login"
+         class="bg-red-600 hover:bg-red-700 text-white font-bold px-10 py-4 rounded-full shadow-lg transition duration-300 inline-block">
+        🚀 Comienza Ahora
+      </a>
+    </div>
+
+
+    <div class="md:w-1/2 relative overflow-hidden rounded-2xl shadow-xl border-2 border-red-600">
+      <div class="carousel flex">
+        <img src="Imagen/Portada.png" class="w-full h-96 object-cover" alt="Imagen 1" />
+        <img src="Imagen/Productos.jpg" class="w-full h-96 object-cover" alt="Imagen 2" />
+        <img src="Imagen/Compra.jpg" class="w-full h-96 object-cover" alt="Imagen 3" />
+      </div>
+
+      <button id="prevBtn"
+              class="absolute top-1/2 left-4 -translate-y-1/2 bg-red-600 bg-opacity-70 hover:bg-opacity-100 text-white p-3 rounded-full">
+        &#10094;
+      </button>
+      <button id="nextBtn"
+              class="absolute top-1/2 right-4 -translate-y-1/2 bg-red-600 bg-opacity-70 hover:bg-opacity-100 text-white p-3 rounded-full">
+        &#10095;
+      </button>
+    </div>
+  </div>
+
+
+</section>
+
+<section id="beneficios" class="py-10 bg-[#111827]">
+  <div class="container mx-auto px-6 text-center">
+    <h3 class="text-4xl font-extrabold text-red-500 mb-12 drop-shadow-[0_0_10px_rgba(239,68,68,0.4)]">
+      ¿Por qué usar nuestro sistema?
+    </h3>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition">
+        <div class="text-5xl mb-4">⏱️</div>
+        <h4 class="text-xl font-semibold mb-2 text-red-400">Ahorro de tiempo</h4>
+        <p class="text-gray-300">Automatiza cálculos y evita tareas repetitivas. Más eficiencia en cada proceso.</p>
+      </div>
+      <div class="bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition">
+        <div class="text-5xl mb-4">📊</div>
+        <h4 class="text-xl font-semibold mb-2 text-red-400">Gestión inteligente</h4>
+        <p class="text-gray-300">Consulta reportes en segundos y toma decisiones basadas en datos reales.</p>
+      </div>
+      <div class="bg-gray-900 p-8 rounded-2xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition">
+        <div class="text-5xl mb-4">🤝</div>
+        <h4 class="text-xl font-semibold mb-2 text-red-400">Transparencia</h4>
+        <p class="text-gray-300">Cada socio puede ver su información y pagos con claridad y confianza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-[#B7DB94] text-center text-green-900 py-7 border-t border-green-700">
+  <div class="container mx-auto text-center">
+    <p>© 2025 Mega Feria de la Católica. Todos los derechos reservados.</p>
+    <p>Contacto: info@megacatolica.org | Tel: +123 456 7890</p>
+  </div>
+</footer>
+
+<script>
+  // Básico JavaScript para smooth scroll en navegación
+  document.querySelectorAll('.navbar-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      });
+  });
+
+   const carousel = document.querySelector('.carousel');
+  const images = document.querySelectorAll('.carousel img');
+  const total = images.length;
+  let index = 0;
+
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    index = (index + 1) % total;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    index = (index - 1 + total) % total;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  });
+
+  // Auto cambio cada 5 segundos
+  setInterval(() => {
+    index = (index + 1) % total;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  }, 5000);
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+      const menuButton = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (menuButton && mobileMenu) {
+          menuButton.addEventListener("click", () => {
+              mobileMenu.classList.toggle("hidden");
+          });
+      }
+  });
+</script>
+</body>
+</html>

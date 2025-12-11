@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mega Feria de la Católica - Menú Delegado</title>
+
+    <link rel="stylesheet" th:href="@{/css/indexcss.css}">
+    <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen font-sans flex flex-col">
+
+<div th:replace="Orden/Head :: common-header"></div>
+
+<section id="dashboard" class="py-16 px-6 fade-in flex-1">
+    <div class="container mx-auto">
+        <h3 class="text-3xl font-bold text-center title-christi-shadow mb-12">Funcionalidades Principales</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <div class="card-christi text-center">
+                <img th:src="@{/Imagen/ListaAsistencia.jpg}" alt="GestionAsistencia" class="w-full h-32 object-cover rounded-md mb-4">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Gestión de Asistencia</h4>
+                <p class="text-gray-600">Registro de Asistencia para mejorar la gestión de la asociación.</p>
+                <a href="../paginas/asistencias"
+                   class="btn-christi-primary mt-4 px-4 py-2 inline-block">
+                    Tomar Asistencia
+                </a>
+            </div>
+
+            <div class="card-christi text-center">
+                <img th:src="@{/Imagen/CalculoDeudas.png}" alt="VisualizacionDeuda" class="w-full h-32 object-cover rounded-md mb-4">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Visualización de Deuda</h4>
+                <p class="text-gray-600">Consulta tu historial de pagos en cualquier momento.</p>
+                <br>
+                <a href="../paginas/verDeudas"
+                   class="btn-christi-primary mt-4 px-4 py-2 inline-block">
+                    Consultar Deudas
+                </a>
+            </div>
+
+            <div class="card-christi text-center">
+                <img th:src="@{/Imagen/Comunicaciones.png}" alt="Comunicaciones" class="w-full h-32 object-cover rounded-md mb-4">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Comunicaciones</h4>
+                <p class="text-gray-600">Recibe notificaciones sobre reuniones y actividades.</p>
+                <a href="../reunion/verListaReuniones"
+                   class="btn-christi-secondary mt-4 px-4 py-2 inline-block">
+                    Lista Reuniones
+                </a>
+            </div>
+
+            <div class="card-christi text-center">
+                <img th:src="@{/Imagen/HistorialPagos.jpg}" alt="HistorialPagos" class="w-full h-32 object-cover rounded-md mb-4">
+                <h4 class="text-xl font-semibold text-gray-800 mb-2">Historial de Pagos</h4>
+                <p class="text-gray-600">Consulta tu historial de pagos en cualquier momento.</p>
+                <br>
+                <a href="../paginas/verHistorialPagos"
+                   class="btn-christi-primary mt-4 px-4 py-2 inline-block">
+                    Consultar Historial
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div th:replace="Orden/Footer :: common-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+        let mensajeError = /*[[${error}]]*/ null;
+        let mensajeExito = /*[[${Exito}]]*/ null;
+
+        if (mensajeError) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: mensajeError,
+                confirmButtonColor: '#dc2626', // Rojo para errores
+                background: '#fef9ff'
+            });
+        }
+
+        if (mensajeExito) {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: mensajeExito,
+                confirmButtonColor: '#5f961a', // Verde Christi para éxitos
+                background: '#fef9ff'
+            });
+        }
+    /*]]>*/
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuButton = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        }
+    });
+</script>
+
+</body>
+</html>

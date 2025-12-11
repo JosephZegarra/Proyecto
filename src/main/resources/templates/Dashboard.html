@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Gestión - Mega Feria de la Católica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+    <link rel="icon" th:href="@{/Imagen/Logo.png}" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-christi-50 to-christi-100">
+
+<!-- Header -->
+<header class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="/Imagen/Logo.png" alt="Logo Mega Feria de la Católica"
+                     class="w-12 h-12 rounded-full border-2" style="border-color: var(--christi-600);">
+                <div>
+                    <h1 class="text-2xl font-bold" style="color: var(--christi-900);">Dashboard de Gestión</h1>
+                    <p class="text-sm text-gray-600">Mega Feria La Católica</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right hidden md:block">
+                    <p class="text-sm font-medium text-gray-700">Administrador</p>
+                    <p class="text-xs text-gray-500" id="currentTime">Última actualización: Hoy</p>
+                </div>
+                <div class="w-10 h-10 rounded-full flex items-center justify-center"
+                     style="background-color: var(--christi-600);">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-6 py-6">
+    <!-- Filtros y Exportar -->
+    <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <div class="flex items-center space-x-3">
+                    <label class="text-sm font-medium text-gray-700">Período:</label>
+                    <div class="flex space-x-2">
+                        <button onclick="setPeriodo('Este Mes')" id="btn-mes"
+                                class="btn-christi-primary px-4 py-2 text-sm">
+                            Este Mes
+                        </button>
+                        <button onclick="setPeriodo('Trimestre')" id="btn-trimestre"
+                                class="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-lg text-sm font-medium transition">
+                            Trimestre
+                        </button>
+                        <button onclick="setPeriodo('Año')" id="btn-anio"
+                                class="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-lg text-sm font-medium transition">
+                            Año
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <label class="text-sm font-medium text-gray-700">Rubro:</label>
+                    <select id="rubro-select"
+                            class="px-4 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2"
+                            style="--tw-ring-color: var(--christi-600);">
+                        <option>Todos los Rubros</option>
+                        <option>Rubro 1</option>
+                        <option>Rubro 2</option>
+                        <option>Rubro 3</option>
+                        <option>Rubro 4</option>
+                        <option>Rubro 5</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="exportarExcel()" class="btn-christi-primary px-6 py-2 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Exportar Excel
+            </button>
+        </div>
+    </div>
+
+    <!-- KPIs - Primera Fila -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <!-- Total Socios -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Total Socios</p>
+                    <p class="text-3xl font-bold" style="color: var(--christi-900);"
+                       th:text="${totalSocios != null ? totalSocios : '0'}">0</p>
+                </div>
+                <div class="flex items-center text-green-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Socios Activos -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Socios Activos</p>
+                    <p class="text-3xl font-bold" style="color: var(--christi-900);"
+                       th:text="${sociosActivos != null ? sociosActivos : '0'}">0</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Socios Inactivos -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Socios Inactivos</p>
+                    <p class="text-3xl font-bold" style="color: var(--christi-900);"
+                       th:text="${sociosInactivos != null ? sociosInactivos : '0'}">0</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Socios Bloqueados -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <p class="text-sm text-gray-600 mb-1">Socios Bloqueados</p>
+                    <p class="text-3xl font-bold" style="color: var(--christi-900);"
+                       th:text="${sociosBloqueados != null ? sociosBloqueados : '0'}">0</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPIs - Segunda Fila -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <!-- Asistencias este mes -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <p class="text-3xl font-bold mb-1" style="color: var(--christi-900);" 
+                   th:text="${dashboardData.totalAsistenciasMes != null ? dashboardData.totalAsistenciasMes : '0'}">0</p>
+                <p class="text-sm text-gray-600">Asistencias este mes</p>
+            </div>
+        </div>
+
+        <!-- Ausencias justificadas -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </div>
+                <p class="text-3xl font-bold mb-1" style="color: var(--christi-900);" 
+                   th:text="${dashboardData.totalAusenciasJustificadas != null ? dashboardData.totalAusenciasJustificadas : '0'}">0</p>
+                <p class="text-sm text-gray-600">Ausencias justificadas</p>
+            </div>
+        </div>
+
+        <!-- Ausencias injustificadas -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </div>
+                <p class="text-3xl font-bold mb-1" style="color: var(--christi-900);" 
+                   th:text="${dashboardData.totalAusenciasInjustificadas != null ? dashboardData.totalAusenciasInjustificadas : '0'}">0</p>
+                <p class="text-sm text-gray-600">Ausencias injustificadas</p>
+            </div>
+        </div>
+
+        <!-- Tardanzas registradas -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <p class="text-3xl font-bold mb-1" style="color: var(--christi-900);" 
+                   th:text="${dashboardData.totalTardanzas != null ? dashboardData.totalTardanzas : '0'}">0</p>
+                <p class="text-sm text-gray-600">Tardanzas registradas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Tendencia de Asistencia -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold mb-2" style="color: var(--christi-900);">Tendencia de Asistencia</h3>
+            <p class="text-sm text-gray-600 mb-6">Últimos 7 días</p>
+            <canvas id="chart-tendencia" style="max-height: 300px;"></canvas>
+        </div>
+
+        <!-- Asistencia por Rubro -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold mb-2" style="color: var(--christi-900);">Asistencia por Rubro</h3>
+            <p class="text-sm text-gray-600 mb-6">Cantidad de asistencias por categoría (mes actual)</p>
+            <canvas id="chart-rubros" style="max-height: 300px;"></canvas>
+        </div>
+    </div>
+
+    <!-- Top 10 Deudores y Alertas -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <!-- Top 10 Principales Deudores -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold mb-2" style="color: var(--christi-900);">Top 10 Principales Deudores</h3>
+            <p class="text-sm text-gray-600 mb-4">Socios con mayor deuda pendiente</p>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                    <tr class="border-b border-gray-200">
+                        <th class="text-left py-3 px-2 text-sm font-medium text-gray-700">Socio</th>
+                        <th class="text-right py-3 px-2 text-sm font-medium text-gray-700">Deuda</th>
+                        <th class="text-center py-3 px-2 text-sm font-medium text-gray-700">Tipo</th>
+                        <th class="text-left py-3 px-2 text-sm font-medium text-gray-700">Rubro</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="deudor : ${topDeudores}" class="border-b border-gray-100 hover:bg-gray-50 transition">
+                        <td class="py-3 px-2">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <span class="text-sm text-gray-900" th:text="${deudor.nombreCompleto}">Socio</span>
+                            </div>
+                        </td>
+                        <td class="py-3 px-2 text-right">
+                            <span class="text-sm font-semibold text-red-600" th:text="'S/ ' + ${deudor.totalDeuda}">S/ 0</span>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700"
+                                  th:text="${deudor.tipoDeuda}">
+                                Tipo
+                            </span>
+                        </td>
+                        <td class="py-3 px-2">
+                            <span class="text-sm text-gray-700" th:text="${deudor.rubro}">Rubro</span>
+                        </td>
+                    </tr>
+                    <!-- Si no hay deudores, mostrar mensaje -->
+                    <tr th:if="${topDeudores == null or topDeudores.isEmpty()}" class="border-b border-gray-100">
+                        <td colspan="4" class="py-6 px-2 text-center text-gray-500">
+                            No hay deudas pendientes registradas
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Alertas y Acciones Inmediatas -->
+        <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="text-lg font-semibold mb-2" style="color: var(--christi-900);">Alertas y Acciones Inmediatas</h3>
+            <p class="text-sm text-gray-600 mb-4">Acciones que requieren atención</p>
+            <div class="space-y-4">
+                <!-- Alerta 1 - Naranja -->
+                <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 flex items-center justify-between hover:bg-orange-100 transition cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-gray-900" 
+                           th:text="${dashboardData.sociosLimiteAusencias.size()} + ' socios cerca del límite de ausencias permitidas'">0 socios cerca del límite</p>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </div>
+
+                <!-- Alerta 2 - Azul -->
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center justify-between hover:bg-blue-100 transition cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-gray-900">3 reuniones importantes programadas para esta semana</p>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </div>
+
+                <!-- Alerta 3 - Amarillo -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-center justify-between hover:bg-yellow-100 transition cursor-pointer">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm font-medium text-gray-900" 
+                           th:text="${dashboardData.justificacionesPendientes} + ' justificaciones pendientes de revisión'">0 justificaciones pendientes</p>
+                    </div>
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Socios Más Cumplidores por Categoría -->
+    <div class="bg-white rounded-lg shadow-sm p-6">
+        <h3 class="text-lg font-semibold mb-2" style="color: var(--christi-900);">Socios Más Cumplidores por Categoría</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+            <!-- Iteración con Thymeleaf sobre mejoresPorCategoria -->
+            <div th:each="mejor : ${dashboardData.mejoresPorCategoria}" 
+                 class="bg-christi-50 border-2 rounded-lg p-4 text-center hover:shadow-md transition"
+                 style="border-color: var(--christi-200);">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3"
+                     style="background-color: var(--christi-100);">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--christi-700);">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                </div>
+                <p class="font-bold mb-1" style="color: var(--christi-900);" th:text="${mejor.nombreCompleto}">Socio</p>
+                <p class="text-sm text-gray-700 mb-3" th:text="${mejor.categoria}">Categoría</p>
+                <span class="inline-block text-white px-4 py-1 rounded-full text-sm font-semibold"
+                      style="background-color: var(--christi-600);" 
+                      th:text="${#numbers.formatDecimal(mejor.porcentajeAsistencia, 1, 1)} + '%'">0%</span>
+            </div>
+            <!-- Mensaje si no hay datos -->
+            <div th:if="${dashboardData.mejoresPorCategoria == null or dashboardData.mejoresPorCategoria.isEmpty()}" 
+                 class="col-span-full text-center text-gray-500 py-6">
+                No hay datos de asistencia para mostrar
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="Orden/Footer :: common-footer"></div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    
+    // Actualizar hora actual
+    function updateTime() {
+        const now = new Date();
+        const hours = now.getHours().toString().padStart(2, '0');
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        document.getElementById('currentTime').textContent = `Última actualización: Hoy ${hours}:${minutes}`;
+    }
+    updateTime();
+    setInterval(updateTime, 60000); // Actualizar cada minuto
+
+    // Función para cambiar período
+    function setPeriodo(periodo) {
+        const botones = {
+            'Este Mes': 'btn-mes',
+            'Trimestre': 'btn-trimestre',
+            'Año': 'btn-anio'
+        };
+
+        Object.values(botones).forEach(id => {
+            const btn = document.getElementById(id);
+            btn.className = 'bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-lg text-sm font-medium transition';
+        });
+
+        document.getElementById(botones[periodo]).className = 'btn-christi-primary px-4 py-2 text-sm';
+
+        console.log('Período seleccionado:', periodo);
+        // Aquí puedes hacer una llamada al backend para actualizar los datos
+    }
+
+    // Función para exportar a Excel
+    function exportarExcel() {
+        alert('Función de exportar a Excel - Por implementar');
+    }
+
+    // Chart.js - Tendencia de Asistencia (Últimos 7 días)
+    function renderTendenciaChart() {
+        // Obtener datos del backend con Thymeleaf
+        var tendenciaData = /*[[${dashboardData.tendenciaAsistencia}]]*/ [];
+        
+        // Extraer etiquetas y datos
+        var labels = tendenciaData.map(function(item) {
+            // Formatear la fecha como DD/MM
+            var fecha = new Date(item.fecha);
+            return (fecha.getDate()).toString().padStart(2, '0') + '/' + (fecha.getMonth() + 1).toString().padStart(2, '0');
+        });
+        var data = tendenciaData.map(function(item) { return item.cantidad; });
+
+        var ctx = document.getElementById('chart-tendencia').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Asistencias',
+                    data: data,
+                    borderColor: '#5f961a',
+                    backgroundColor: 'rgba(95, 150, 26, 0.1)',
+                    tension: 0.3,
+                    fill: true,
+                    pointBackgroundColor: '#5f961a',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        displayColors: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            color: '#6b7280'
+                        },
+                        grid: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#6b7280'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Chart.js - Asistencia por Rubro
+    function renderRubrosChart() {
+        // Obtener datos del backend con Thymeleaf
+        var rubrosData = /*[[${dashboardData.asistenciaPorRubro}]]*/ [];
+        
+        // Extraer etiquetas y datos
+        var labels = rubrosData.map(function(item) { return item.rubro; });
+        var data = rubrosData.map(function(item) { return item.cantidad; });
+
+        // Colores para cada rubro
+        var backgroundColors = [
+            '#3b82f6', // Azul
+            '#10b981', // Verde
+            '#f59e0b', // Amarillo
+            '#ef4444', // Rojo
+            '#8b5cf6'  // Púrpura
+        ];
+
+        var ctx = document.getElementById('chart-rubros').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Asistencias',
+                    data: data,
+                    backgroundColor: backgroundColors,
+                    borderColor: backgroundColors,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + ' asistencias';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1,
+                            color: '#6b7280'
+                        },
+                        grid: {
+                            color: '#e5e7eb'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#6b7280'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // Renderizar gráficos cuando la página cargue
+    document.addEventListener('DOMContentLoaded', () => {
+        renderTendenciaChart();
+        renderRubrosChart();
+
+        // Mobile menu toggle
+        const menuButton = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        }
+    });
+    
+    /*]]>*/
+</script>
+
+</body>
+</html>

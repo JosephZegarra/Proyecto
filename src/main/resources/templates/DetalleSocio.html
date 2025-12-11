@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Socio - Mega Feria de la Católica</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input, select, textarea {
+            background-color: white; color: black;
+        }
+
+        /* Animación sutil para hover de botón */
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+
+        /* Ajustes de inputs heredados de A */
+        input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+            -webkit-text-fill-color: black !important;
+        }
+
+        input::-ms-reveal, input::-ms-clear { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<div th:replace="Orden/Head :: common-header"></div>
+
+<div id="webcrumbs" class="flex-grow flex items-center justify-center py-10 px-4">
+    <div class="bg-white text-gray-800 rounded-2xl shadow-2xl p-8 max-w-md w-full border-t-4" style="border-color: var(--christi-600);">
+
+        <div class="flex items-center justify-center mb-6">
+            <img src="/Imagen/Logo.png" alt="Logo" class="w-14 h-14 rounded-full border-2 mr-3" style="border-color: var(--christi-600);">
+            <h1 class="text-2xl font-extrabold tracking-tight" style="color: var(--christi-700);">Mega Feria de la Católica</h1>
+        </div>
+
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-extrabold text-gray-900 tracking-wide relative inline-block">
+                Visualizar datos del socio
+                <span class="block w-16 h-1 mx-auto mt-2 rounded-full" style="background-color: var(--christi-600);"></span>
+            </h2>
+        </div>
+
+        <form class="p-6 space-y-5">
+            <div class="space-y-4">
+                <input type="hidden" name="idsocio" th:value="${socio.idsocio}"/>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Número carnet</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="numero_carnet" th:value="${socio.numero_carnet}" readonly/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Nombre</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="nombresocio" th:value="${socio.nombresocio}" readonly/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">account_circle</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Apellido</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="apellidopaternosocio" th:value="${socio.apellidopaternosocio}" readonly/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">mail</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Dirección</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="direccion" th:value="${socio.direccion}" readonly/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Distrito</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="distrito" th:value="${socio.distrito}" readonly/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+                </div>
+
+                <input type="hidden" name="dni" th:value="${socio.dni}"/>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Teléfono</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="telefono" th:value="${socio.telefono}" readonly/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+                </div>
+
+                <input type="hidden" name="correo" th:value="${socio.correo}"/>
+            </div>
+
+            <div class="pt-2">
+                <button
+                        type="button"
+                        onclick="window.history.back()"
+                        class="btn-christi-primary w-full py-3 text-white font-semibold rounded-lg shadow-md">
+                    Regresar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="Orden/Footer :: common-footer"></div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuButton = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        }
+    });
+</script>
+</body>
+</html>

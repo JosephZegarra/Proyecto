@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Reuniones - Mega Feria de la Católica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body class="min-h-screen flex flex-col font-['Poppins']">
+
+<div th:replace="Orden/Head :: common-header"></div>
+
+<main class="flex-grow container mx-auto p-6">
+  <section class="bg-white shadow-2xl rounded-2xl p-6 border-2" style="border-color: var(--christi-600);">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+      <h2 class="text-3xl font-extrabold tracking-wide" style="color: var(--christi-700);">Listado de Reuniones</h2>
+    </div>
+    
+    <div class="overflow-x-auto rounded-lg border border-gray-300 mt-4">
+      <table class="table-christi">
+        <thead>
+        <tr>
+          <th class="px-8 py-4 text-left font-semibold uppercase tracking-wider">Tipo de Evento</th>
+          <th class="px-8 py-4 text-left font-semibold uppercase tracking-wider">Fecha</th>
+          <th class="px-8 py-4 text-left font-semibold uppercase tracking-wider">Descripción</th>
+          <th class="px-8 py-4 text-left font-semibold uppercase tracking-wider">Tomar Asistencia</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="listareuniones : ${listareuniones}">
+          <td class="px-8 py-5 text-gray-900" th:text="${listareuniones.tipoevento}">Tipo de Evento</td>
+          <td class="px-8 py-5 text-gray-900"
+              th:text="${#temporals.format(listareuniones.fecha, 'dd/MM/yyyy HH:mm')}">
+          </td>
+          <td class="px-8 py-5 text-gray-900"  th:text="${listareuniones.descripcion}">Descripción</td>
+          <td>
+            <form th:action="@{/asistencias/asistenciasPorReunion}" method="POST">
+              <!-- ENVÍO DE DATOS DE LA REUNIÓN -->
+              <input type="hidden" name="idasistencia" th:value="${listareuniones.idasistencia}">
+              <input type="hidden" name="tipoevento" th:value="${listareuniones.tipoevento}">
+              <input type="hidden" name="fecha"
+                     th:value="${#temporals.format(listareuniones.fecha, 'yyyy-MM-dd''T''HH:mm:ss')}">
+              <input type="hidden" name="descripcion" th:value="${listareuniones.descripcion}">
+
+              <button type="submit" class="btn-christi-primary mt-4 px-4 py-2">
+                Tomar Asistencia
+              </button>
+
+            </form>
+          </td>
+        </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div th:replace="Orden/Footer :: common-footer" class="mt-auto"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+      const menuButton = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (menuButton && mobileMenu) {
+          menuButton.addEventListener("click", () => {
+              mobileMenu.classList.toggle("hidden");
+          });
+      }
+  });
+</script>
+
+<script th:inline="javascript">
+  /*<![CDATA[*/
+      let mensajeError = /*[[${error}]]*/ null;
+      let mensajeExito = /*[[${Exito}]]*/ null;
+
+      if (mensajeError !== null && mensajeError !== undefined) {
+          Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: mensajeError,
+              confirmButtonColor: '#dc2626',
+              background: '#fef9ff'
+          });
+      }
+
+      if (mensajeExito !== null && mensajeExito !== undefined) {
+          Swal.fire({
+              icon: 'success',
+              title: '¡Éxito!',
+              text: mensajeExito,
+              confirmButtonColor: '#5f961a',
+              background: '#fef9ff'
+          });
+      }
+  /*]]>*/
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar Datos del Socio - Mega Feria de la Católica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <style>
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input, select, textarea {
+         background-color: white; color: black ;
+         }
+
+        /* Animación sutil para hover de botón */
+        .btn-primary {
+          transition: all 0.3s ease;
+        }
+
+        input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active
+         { -webkit-box-shadow: 0 0 0px 1000px white inset !important; -webkit-text-fill-color: black !important; }
+
+        input::-ms-reveal, input::-ms-clear{ display: none; }
+        /* Safari y otros navegadores basados en WebKit */
+        input[type="password"]::-webkit-textfield-decoration-container
+        { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<div th:replace="Orden/Head :: common-header"></div>
+
+<div id="webcrumbs" class="flex-grow flex items-center justify-center py-10 px-4">
+    <div class="bg-white text-gray-800 rounded-2xl shadow-2xl p-8 max-w-md w-full border-t-4" style="border-color: var(--christi-600);">
+
+        <div class="flex items-center justify-center mb-6">
+            <img src="/Imagen/Logo.png" alt="Logo" class="w-14 h-14 rounded-full border-2 mr-3" style="border-color: var(--christi-600);">
+            <h1 class="text-2xl font-extrabold tracking-tight" style="color: var(--christi-700);">Mega Feria de la Católica</h1>
+        </div>
+
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-extrabold text-gray-900 tracking-wide relative inline-block">
+                Registrar Socio
+                <span class="block w-16 h-1 mx-auto mt-2 rounded-full" style="background-color: var(--christi-600);"></span>
+            </h2>
+        </div>
+
+        <form class="space-y-5" th:action="@{/socios/guardarsocio}" method="post">
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Número carnet</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="text" name="numero_carnet" id="numero_carnet" required pattern="^CARNET-[0-9]+$" title="El formato debe ser CARNET- seguido de uno o más dígitos. Ejemplo: CARNET-1 o CARNET-12345"
+                       placeholder="Ejemplo: CARNET-001"/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Nombre</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="text" name="nombresocio" required/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">account_circle</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Apellido paterno</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="text" name="apellidopaternosocio" required/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">mail</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">DNI</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="text" name="dni" required pattern="[0-9]{8}" maxlength="8" title="El DNI debe contener exactamente 8 dígitos" placeholder="12345678"/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">badge</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Dirección</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="text" name="direccion" required/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">home</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Distrito</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="text" name="distrito" required/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">location_on</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Teléfono</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="tel" name="telefono" id="telefono" pattern="[0-9]{7,12}" maxlength="12" title="Solo se permiten números (6 a 12 dígitos)" required placeholder="987654321"/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">phone</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Tipo de Socio</label>
+                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                        name="tipo" required>
+                    <option value="" disabled selected>Seleccione</option>
+                    <option value="Interno">Interno</option>
+                    <option value="Externo">Externo</option>
+                </select>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">arrow_drop_down</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Estado</label>
+                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                        name="estado" required>
+                    <option value="" disabled selected>Seleccione</option>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">arrow_drop_down</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Correo</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="email" name="correo" required placeholder="ejemplo@correo.com"/>
+                <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">alternate_email</span>
+            </div>
+
+            <div class="relative">
+                <label class="text-sm text-gray-600 mb-1 block">Contraseña</label>
+                <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                       type="password" name="contrasena" id="contrasena" required minlength="6" placeholder="Mínimo 6 caracteres"/>
+                <span id="togglePassword" class="absolute right-3 top-9 text-gray-400 material-symbols-outlined cursor-pointer hover:text-gray-600">visibility_off</span>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="btn-christi-primary w-full py-3">
+                    Registrar Socio
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div th:replace="Orden/Footer :: common-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('contrasena');
+
+    togglePassword.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        togglePassword.textContent = isPassword ? 'visibility' : 'visibility_off';
+    });
+</script>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+        let mensajeError = /*[[${mensajeError}]]*/ null;
+        let mensajeExito = /*[[${Exito}]]*/ null;
+
+        if (mensajeError !== null && mensajeError !== undefined) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: mensajeError,
+                confirmButtonColor: '#dc2626',
+                background: '#fef9ff'
+            });
+        }
+
+        if (mensajeExito !== null && mensajeExito !== undefined) {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: mensajeExito,
+                confirmButtonColor: '#5f961a',
+                background: '#fef9ff'
+            });
+        }
+    /*]]>*/
+</script>
+
+<script>
+    const telefonoInput = document.getElementById('telefono');
+
+    telefonoInput.addEventListener('input', () => {
+        telefonoInput.value = telefonoInput.value.replace(/\D/g, '');
+
+        if (telefonoInput.value.length > 12) {
+          telefonoInput.value = telefonoInput.value.slice(0, 12);
+        }
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuButton = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        }
+    });
+</script>
+</body>
+</html>

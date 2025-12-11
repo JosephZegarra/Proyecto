@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Datos del Familiar del Socio - Mega Feria de la Católica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/christi-theme.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <style>
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input, select, textarea {
+         background-color: white; color: black ;
+         }
+
+        /* Animación sutil para hover de botón */
+        .btn-primary {
+          transition: all 0.3s ease;
+        }
+
+        input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill:active
+         { -webkit-box-shadow: 0 0 0px 1000px white inset !important; -webkit-text-fill-color: black !important; }
+
+        input::-ms-reveal, input::-ms-clear { display: none; }
+        /* Safari y otros navegadores basados en WebKit */
+        input[type="password"]::-webkit-textfield-decoration-container
+        { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<div th:replace="Orden/Head :: common-header"></div>
+
+<div id="webcrumbs" class="flex-grow flex items-center justify-center py-10 px-4">
+    <div class="bg-white text-gray-800 rounded-2xl shadow-2xl p-8 max-w-md w-full border-t-4" style="border-color: var(--christi-600);">
+
+        <div class="flex items-center justify-center mb-6">
+            <img src="/Imagen/Logo.png" alt="Logo" class="w-14 h-14 rounded-full border-2 mr-3" style="border-color: var(--christi-600);">
+            <h1 class="text-2xl font-extrabold tracking-tight" style="color: var(--christi-700);">Mega Feria de la Católica</h1>
+        </div>
+
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-extrabold text-gray-900 tracking-wide relative inline-block">
+                Registrar Familiar Socio
+                <span class="block w-16 h-1 mx-auto mt-2 rounded-full" style="background-color: var(--christi-600);"></span>
+            </h2>
+        </div>
+
+        <form class="p-6 space-y-5" th:action="@{/familiar/guardarfamiliar}" method="post">
+            <div class="space-y-4">
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Número Carnet del Socio</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="numero_carnet" required/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Nombre del Familiar</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="nombrefamiliar" required/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">account_circle</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Apellido Paterno</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="apellidopaterno" required/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">person</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Apellido Materno</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="apellidomaterno" required/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">person</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">DNI</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="text" name="dnifamiliar" required pattern="[0-9]{8}" maxlength="8" title="El DNI debe contener exactamente 8 dígitos" placeholder="12345678"/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">badge</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Parentesco</label>
+                    <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                            name="parentesco" required>
+                        <option value="" disabled selected>Seleccione</option>
+                        <option value="Esposo/a">Esposo/a</option>
+                        <option value="Hijo/a">Hijo/a</option>
+                        <option value="Padre/Madre">Padre/Madre</option>
+                        <option value="Hermano/a">Hermano/a</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">arrow_drop_down</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">Fecha de Nacimiento</label>
+                    <input class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                           type="date" name="fechanacimiento" required/>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">calendar_today</span>
+                </div>
+
+                <div class="relative">
+                    <label class="text-sm text-gray-600 mb-1 block">¿Es Menor de Edad?</label>
+                    <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--christi-600);"
+                            name="estadocivilfamiliar" required>
+                        <option value="" disabled selected>Seleccione</option>
+                        <option value="true">Si</option>
+                        <option value="false">No</option>
+                    </select>
+                    <span class="absolute right-3 top-9 text-gray-400 material-symbols-outlined">lock</span>
+                </div>
+
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="btn-christi-primary w-full py-3">
+                    Registrar
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+<div th:replace="Orden/Footer :: common-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+        let mensajeError = /*[[${error}]]*/ null;
+        let mensajeExito = /*[[${Exito}]]*/ null;
+
+        if (mensajeError !== null && mensajeError !== undefined) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: mensajeError,
+                confirmButtonColor: '#dc2626',
+                background: '#fef9ff'
+            });
+        }
+
+        if (mensajeExito !== null && mensajeExito !== undefined) {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: mensajeExito,
+                confirmButtonColor: '#5f961a',
+                background: '#fef9ff'
+            });
+        }
+    /*]]>*/
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const menuButton = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (menuButton && mobileMenu) {
+            menuButton.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+        }
+    });
+</script>
+</body>
+</html>

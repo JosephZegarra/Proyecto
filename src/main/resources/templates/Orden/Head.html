@@ -1,0 +1,42 @@
+<header th:fragment="common-header" class="bg-white text-christi-900 border-b border-gray-200 shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+        <div class="flex items-center space-x-4">
+            <img th:src="@{/Imagen/Logo.png}"
+                 alt="Logo Mega Feria de la Católica"
+                 class="w-12 h-12 rounded-full border-2 border-christi-600" />
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-christi-900 tracking-tight">
+                    Mega Feria de la Católica
+                </h1>
+                <p class="text-sm text-gray-600 hidden md:block">Portal de Gestión</p>
+            </div>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-6 text-base font-medium">
+            <a th:href="@{/paginas/infoUsuario}" class="text-gray-700 hover:text-christi-600 transition">Información del Socio</a>
+            <button
+                    onclick="window.history.back()"
+                    class="text-gray-700 hover:text-christi-600 transition">
+                Página Anterior
+            </button>
+            <a th:href="@{/paginas/logout}" class="bg-christi-600 text-white px-4 py-2 rounded-lg hover:bg-christi-700 transition">Cerrar Sesión</a>
+        </nav>
+
+        <button id="menuBtn" class="md:hidden text-3xl text-christi-900 focus:outline-none hover:text-christi-700 transition">
+            ☰
+        </button>
+
+    </div>
+
+    <div id="mobileMenu" class="hidden flex-col space-y-2 bg-white border-t border-gray-200 px-6 py-4 md:hidden">
+        <a th:href="@{/paginas/infoUsuario}" class="block px-4 py-2 text-gray-700 hover:text-christi-600 transition">Información del Socio</a>
+        <button
+                onclick="window.history.back()"
+                class="block px-4 py-2 text-left text-gray-700 hover:text-christi-600 transition">
+            Página Anterior
+        </button>
+        <a th:href="@{/paginas/logout}" class="block px-4 py-2 bg-christi-600 text-white rounded-lg hover:bg-christi-700 transition text-center">Cerrar Sesión</a>
+    </div>
+
+</header>
